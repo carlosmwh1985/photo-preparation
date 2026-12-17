@@ -28,7 +28,7 @@ def photo_dir(tmp_path: Path) -> Path:
 
 def test_protect_directory(tmp_path: Path, exiftool: ExifTool, photo_dir: Path) -> None:
     out = tmp_path / "out"
-    result = runner.invoke(app, ["protect", str(photo_dir), "-o", str(out)])
+    result = runner.invoke(app, ["protect", str(photo_dir), "-o", str(out), "--method", "noop"])
 
     assert result.exit_code == 0, result.output
     assert sorted(p.name for p in out.iterdir()) == ["a.jpg", "b.TIF"]
@@ -39,14 +39,17 @@ def test_existing_output_is_skipped_without_overwrite(
     tmp_path: Path, exiftool: ExifTool, photo_dir: Path
 ) -> None:
     out = tmp_path / "out"
-    runner.invoke(app, ["protect", str(photo_dir / "a.jpg"), "-o", str(out)])
+    runner.invoke(app, ["protect", str(photo_dir / "a.jpg"), "-o", str(out), "--method", "noop"])
 
-    skipped = runner.invoke(app, ["protect", str(photo_dir / "a.jpg"), "-o", str(out)])
+    skipped = runner.invoke(
+        app, ["protect", str(photo_dir / "a.jpg"), "-o", str(out), "--method", "noop"]
+    )
     assert skipped.exit_code == 1
     assert "use --overwrite" in skipped.output
 
     replaced = runner.invoke(
-        app, ["protect", str(photo_dir / "a.jpg"), "-o", str(out), "--overwrite"]
+        app,
+        ["protect", str(photo_dir / "a.jpg"), "-o", str(out), "--method", "noop", "--overwrite"],
     )
     assert replaced.exit_code == 0, replaced.output
 
@@ -56,7 +59,9 @@ def test_unsupported_file_fails_but_others_continue(
 ) -> None:
     bogus = photo_dir / "fake.jpg"
     bogus.write_bytes(b"not an image")
-    result = runner.invoke(app, ["protect", str(photo_dir), "-o", str(tmp_path / "out")])
+    result = runner.invoke(
+        app, ["protect", str(photo_dir), "-o", str(tmp_path / "out"), "--method", "noop"]
+    )
 
     assert result.exit_code == 1
     assert "error  " in result.output and "fake.jpg" in result.output
