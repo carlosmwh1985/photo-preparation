@@ -4,9 +4,18 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import Protocol
 
 import numpy as np
+
+
+class Strength(StrEnum):
+    """Trade-off between visibility of the perturbation and protection."""
+
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
 
 
 class Protector(Protocol):
