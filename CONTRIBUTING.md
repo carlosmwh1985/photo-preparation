@@ -9,6 +9,10 @@ Contributions are accepted under the
 signing off a commit you certify that you wrote the change, or otherwise have
 the right to submit it under this project's license (AGPL-3.0-or-later).
 
+The one exception is [docs/website-opt-out.md](docs/website-opt-out.md), which
+is licensed under [0BSD](LICENSES/0BSD.txt) so that anyone can paste its
+snippets into their website; changes to that file are accepted under 0BSD.
+
 Sign off every commit:
 
 ```sh
