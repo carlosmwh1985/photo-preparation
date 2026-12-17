@@ -91,13 +91,14 @@ The source files are never modified; each output file is written atomically.
 ```sh
 uv run pytest
 uv run ruff check src tests && uv run ruff format --check src tests
+uv run ty check
 ```
 
 Tests that need ExifTool are skipped when it is not installed.
 
 ## License
 
-Copyright (C) 2026 carlosmwh.
+Copyright (C) 2026 Carlos Granados.
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the **GNU Affero General Public License** as published by the Free

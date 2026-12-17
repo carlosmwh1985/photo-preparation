@@ -30,5 +30,5 @@ message.
   preferred.
 - Do not commit photos you do not have the rights to. Tests generate their own
   images.
-- Run `uv run pytest` and `uv run ruff check src tests` before opening a pull
-  request.
+- Run `uv run pytest`, `uv run ruff check src tests` and `uv run ty check`
+  before opening a pull request.
